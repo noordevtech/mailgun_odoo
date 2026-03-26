@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ══════════════════════════════════════════════════════════════
+         Mailgun — Add a dedicated App section in Settings (Odoo 19)
+         Inherits: base.res_config_settings_view_form
+         Uses Odoo 19's <app>/<block>/<setting> DSL.
+     ══════════════════════════════════════════════════════════════ -->
+    <record id="res_config_settings_view_mailgun" model="ir.ui.view">
+        <field name="name">res.config.settings.mailgun</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Mailgun"
+                     string="Mailgun"
+                     name="mailgun"
+                     groups="base.group_system">
+
+                    <!-- ── SMTP Credentials ─────────────────────── -->
+                    <block title="SMTP Credentials" name="mailgun_smtp_block">
+                        <setting id="mailgun_smtp_username_setting"
+                                 string="SMTP Username"
+                                 help="Usually postmaster@mg.yourdomain.com">
+                            <field name="mailgun_smtp_username"
+                                   placeholder="postmaster@mg.yourdomain.com"/>
+                        </setting>
+                        <setting id="mailgun_smtp_password_setting"
+                                 string="SMTP Password"
+                                 help="Mailgun SMTP password (from your domain's SMTP settings)">
+                            <field name="mailgun_smtp_password"
+                                   password="True"
+                                   placeholder="your-mailgun-smtp-password"/>
+                        </setting>
+                        <setting id="mailgun_test_connection_setting" string="Test Connection">
+                            <button name="action_test_mailgun_connection"
+                                    type="object"
+                                    string="Test SMTP Connection"
+                                    class="btn btn-secondary btn-sm"
+                                    icon="fa-plug"/>
+                        </setting>
+                    </block>
+
+                    <!-- ── Webhook &amp; API ─────────────────────── -->
+                    <block title="Webhook &amp; API" name="mailgun_webhook_block">
+                        <setting id="mailgun_api_key_setting"
+                                 string="API Key"
+                                 help="Your Mailgun private API key (starts with key-...)">
+                            <field name="mailgun_api_key"
+                                   password="True"
+                                   placeholder="key-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"/>
+                        </setting>
+                        <setting id="mailgun_domain_setting"
+                                 string="Sending Domain"
+                                 help="Your Mailgun sending domain, e.g. mg.yourdomain.com">
+                            <field name="mailgun_domain"
+                                   placeholder="mg.yourdomain.com"/>
+                        </setting>
+                        <setting id="mailgun_signing_key_setting"
+                                 string="Webhook Signing Key"
+                                 help="Found in Mailgun Dashboard → Webhooks → HTTP webhook signing key">
+                            <field name="mailgun_webhook_signing_key"
+                                   password="True"
+                                   placeholder="Mailgun HTTP webhook signing key"/>
+                        </setting>
+                        <setting id="mailgun_webhook_url_hint_setting"
+                                 string="Webhook URL"
+                                 help="Configure this URL in Mailgun Dashboard for: delivered, opened, complained, bounced, failed">
+                            <div class="content-group">
+                                <code>/mailgun/webhook</code>
+                                <div class="text-muted mt4">
+                                    Full URL: <strong>https://&lt;your-odoo-domain&gt;/mailgun/webhook</strong>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

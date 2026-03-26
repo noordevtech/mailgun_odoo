@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Patch the mail.Message template to inject the Mailgun status badge
+        after the reactions area (name="after-reactions" anchor in Odoo 19).
+    -->
+    <t t-inherit="mail.Message" t-inherit-mode="extension">
+        <xpath expr="//t[@name='after-reactions']" position="after">
+            <!--
+                Only show if:
+                  1. This is an outgoing email (message_type includes 'email')
+                  2. mailgunStatus is set on the message
+            -->
+            <div t-if="mailgunStatus and message.message_type and message.message_type.includes('email')"
+                 class="mailgun-tracking-badge d-inline-flex align-items-center gap-1 mt-1 ms-1">
+                <span t-att-class="'badge rounded-pill mailgun-status-badge ' + (mailgunStatusMeta.cls || '')"
+                      t-att-title="'Mailgun: ' + mailgunStatusMeta.label">
+                    <i t-att-class="'fa fa-fw ' + (mailgunStatusMeta.icon || 'fa-envelope-o')" aria-hidden="true"/>
+                    <span class="ms-1" t-esc="mailgunStatusMeta.label"/>
+                </span>
+            </div>
+        </xpath>
+    </t>
+</templates>

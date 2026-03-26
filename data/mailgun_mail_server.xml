@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Pre-creates the Mailgun SMTP outgoing mail server.
+        Credentials (smtp_user / smtp_pass) should be set via
+        Settings → Mailgun after installation.
+    -->
+    <record id="mailgun_smtp_server" model="ir.mail_server">
+        <field name="name">Mailgun SMTP</field>
+        <field name="smtp_host">smtp.mailgun.org</field>
+        <field name="smtp_port">587</field>
+        <field name="smtp_encryption">starttls</field>
+        <field name="smtp_user"></field>
+        <field name="smtp_pass"></field>
+        <field name="sequence">5</field>
+    </record>
+</odoo>

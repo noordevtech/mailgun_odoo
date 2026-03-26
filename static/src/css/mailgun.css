@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Mailgun Email Status Badges — chatter inline display
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Container sits tightly below the message reactions area */
+.mailgun-tracking-badge {
+    line-height: 1;
+}
+
+/* Base badge style */
+.mailgun-status-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+    cursor: default;
+    transition: opacity 0.15s ease;
+}
+
+.mailgun-status-badge:hover {
+    opacity: 1;
+}
+
+/* ── Per-status colours ─────────────────────────────────────────────── */
+
+/* Sent — neutral blue-grey */
+.mailgun-status-sent {
+    background-color: #eef2ff !important;
+    color: #4f5acd !important;
+    border: 1px solid #c7d0fb;
+}
+
+/* Delivered — teal/success */
+.mailgun-status-delivered {
+    background-color: #e6faf4 !important;
+    color: #047857 !important;
+    border: 1px solid #a7f3d0;
+}
+
+/* Opened — green (stronger) */
+.mailgun-status-opened {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+    border: 1px solid #6ee7b7;
+}
+
+/* Clicked — purple-ish */
+.mailgun-status-clicked {
+    background-color: #f5f3ff !important;
+    color: #5b21b6 !important;
+    border: 1px solid #ddd6fe;
+}
+
+/* Complained / Spam — red */
+.mailgun-status-complained {
+    background-color: #fef2f2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fecaca;
+}
+
+/* Bounced — orange */
+.mailgun-status-bounced {
+    background-color: #fff7ed !important;
+    color: #92400e !important;
+    border: 1px solid #fed7aa;
+}
+
+/* Failed — dark red */
+.mailgun-status-failed {
+    background-color: #fef2f2 !important;
+    color: #7f1d1d !important;
+    border: 1px solid #fca5a5;
+}

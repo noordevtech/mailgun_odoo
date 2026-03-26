@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mailgun_email_event_admin,mailgun.email.event admin,model_mailgun_email_event,base.group_system,1,1,1,1
+access_mailgun_email_event_user,mailgun.email.event user,model_mailgun_email_event,base.group_user,1,0,0,0
